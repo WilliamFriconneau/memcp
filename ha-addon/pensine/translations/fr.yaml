@@ -1,0 +1,25 @@
+configuration:
+  tailscale:
+    name: Nœud Tailscale dédié
+    description: Rejoint votre tailnet et publie MCP et OAuth via Funnel.
+  tailscale_hostname:
+    name: Nom du nœud
+    description: Le nom de ce nœud dans votre tailnet.
+  tailscale_authkey:
+    name: Clé d’authentification Tailscale
+    description: Facultatif. Sans clé, ouvrez l’adresse d’approbation affichée dans le journal.
+  public_url:
+    name: Adresse publique
+    description: L’origine HTTPS de votre proxy lorsque Tailscale est désactivé.
+  oauth_redirect_hosts:
+    name: Hôtes de retour OAuth supplémentaires
+    description: Hôtes vers lesquels un assistant peut renvoyer après l’accord, en plus de cette machine et des assistants connus (claude.ai, claude.com, chatgpt.com, chat.openai.com, platform.openai.com). Un nom d’hôte, *.domaine, ou * pour tout hôte.
+  content_guard_spaces:
+    name: Espaces protégés contre les données personnelles
+    description: Noms d’espaces, ou préfixes terminés par * (3 caractères minimum), qui ne doivent pas contenir de données personnelles. Vide : aucune protection.
+  content_guard_mode:
+    name: Mode de la protection
+    description: warn écrit la note et avertit ; refuse rejette l’écriture.
+  allow_plain_http:
+    name: Autoriser HTTP en clair
+    description: Autorise le port 8791 hors de la boucle locale quand Tailscale est désactivé. Utilisez un proxy TLS.

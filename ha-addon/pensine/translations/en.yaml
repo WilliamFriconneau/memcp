@@ -1,0 +1,25 @@
+configuration:
+  tailscale:
+    name: Own Tailscale node
+    description: Join your tailnet and publish MCP and OAuth over Funnel.
+  tailscale_hostname:
+    name: Node name
+    description: The name of this node in your tailnet.
+  tailscale_authkey:
+    name: Tailscale auth key
+    description: Optional. Without a key, open the approval URL in the add-on log.
+  public_url:
+    name: Public address
+    description: The HTTPS origin of your proxy when Tailscale is off.
+  oauth_redirect_hosts:
+    name: Extra OAuth return hosts
+    description: Hosts an assistant may be sent back to after consent, besides this machine and the well-known assistants (claude.ai, claude.com, chatgpt.com, chat.openai.com, platform.openai.com). A host name, *.domain, or * for any host.
+  content_guard_spaces:
+    name: Spaces guarded against personal data
+    description: Space names, or prefixes ending with * (3 characters minimum), that must not hold personal data. Empty means no guard.
+  content_guard_mode:
+    name: Guard mode
+    description: warn writes the note and warns; refuse rejects the write.
+  allow_plain_http:
+    name: Allow plain HTTP
+    description: Allow port 8791 to listen outside loopback when Tailscale is off. Use a TLS proxy.

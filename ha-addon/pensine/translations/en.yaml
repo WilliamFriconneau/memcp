@@ -23,3 +23,13 @@ configuration:
   allow_plain_http:
     name: Allow plain HTTP
     description: Allow port 8791 to listen outside loopback when Tailscale is off. Use a TLS proxy.
+
+  encrypted_backup_dir:
+    name: Encrypted backup folder
+    description: Folder for the encrypted backup of each account, outside the data folder; the clear copy is removed only once this backup verifies.
+  mailcp_endpoint:
+    name: mailCP endpoint
+    description: JSON-RPC endpoint of mailCP used to send recovery codes. Empty disables e-mail recovery.
+  mailcp_pensine_key:
+    name: mailCP service key
+    description: The machine key Pensine uses to call mailCP. Never share it.

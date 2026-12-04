@@ -86,9 +86,20 @@ fi
             printf 'content_guard_mode = %s\n' "$(jq -n --arg mode "$(bashio::config 'content_guard_mode')" '$mode')"
         fi
     fi
+    backup_dir=$(bashio::config 'encrypted_backup_dir' || true)
+    if [ -z "${backup_dir:-}" ]; then backup_dir=/data/encrypted-backups; fi
+    mkdir -p "$backup_dir"
+    printf 'encrypted_backup_dir = %s\n' "$(jq -n --arg dir "$backup_dir" '$dir')"
     echo 'admin_listen = "0.0.0.0:8099"'
     echo 'admin_trusted_proxy = "172.30.32.2"'
     echo 'data_dir = "/data"'
 } > "$config"
+
+if bashio::config.has_value 'mailcp_endpoint'; then
+    export MAILCP_ENDPOINT="$(bashio::config 'mailcp_endpoint')"
+fi
+if bashio::config.has_value 'mailcp_pensine_key'; then
+    export MAILCP_PENSINE_KEY="$(bashio::config 'mailcp_pensine_key')"
+fi
 
 exec /usr/bin/pensine serve --data /data --config "$config"

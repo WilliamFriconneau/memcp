@@ -1,5 +1,5 @@
 name: Pensine
-version: "0.2.0"
+version: "0.3.0"
 slug: pensine
 description: Memory for assistants over MCP, with one account per Home Assistant user
 arch:
@@ -26,6 +26,9 @@ options:
   oauth_redirect_hosts: []
   content_guard_spaces: []
   content_guard_mode: warn
+  encrypted_backup_dir: ''
+  mailcp_endpoint: ''
+  mailcp_pensine_key: ''
 schema:
   tailscale: bool
   tailscale_hostname: str
@@ -37,3 +40,6 @@ schema:
   content_guard_spaces:
     - str?
   content_guard_mode: list(warn|refuse)?
+  encrypted_backup_dir: str?
+  mailcp_endpoint: str?
+  mailcp_pensine_key: password?

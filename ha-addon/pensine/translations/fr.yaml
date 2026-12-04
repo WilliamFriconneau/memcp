@@ -23,3 +23,13 @@ configuration:
   allow_plain_http:
     name: Autoriser HTTP en clair
     description: Autorise le port 8791 hors de la boucle locale quand Tailscale est désactivé. Utilisez un proxy TLS.
+
+  encrypted_backup_dir:
+    name: Dossier de sauvegarde chiffrée
+    description: Dossier des sauvegardes chiffrées de chaque compte, hors du dossier de données ; la copie en clair n'est supprimée que lorsque cette sauvegarde est vérifiée.
+  mailcp_endpoint:
+    name: Endpoint mailCP
+    description: Endpoint JSON-RPC de mailCP utilisé pour envoyer les codes de récupération. Vide désactive la récupération par mail.
+  mailcp_pensine_key:
+    name: Clé de service mailCP
+    description: La clé machine que Pensine utilise pour appeler mailCP. Ne jamais la partager.

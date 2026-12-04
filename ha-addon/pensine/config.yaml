@@ -1,5 +1,5 @@
 name: Pensine
-version: "0.3.0"
+version: "0.3.1"
 slug: pensine
 description: Memory for assistants over MCP, with one account per Home Assistant user
 arch:
@@ -9,6 +9,8 @@ init: false
 startup: services
 boot: auto
 backup: cold
+map:
+  - share:rw
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:head-cog

@@ -26,7 +26,7 @@ configuration:
 
   encrypted_backup_dir:
     name: Dossier de sauvegarde chiffrée
-    description: Dossier des sauvegardes chiffrées de chaque compte, hors du dossier de données ; la copie en clair n'est supprimée que lorsque cette sauvegarde est vérifiée.
+    description: Dossier des sauvegardes chiffrées de chaque compte, hors du dossier de données (par défaut /share/pensine-encrypted-backups) ; la copie en clair n'est supprimée que lorsque cette sauvegarde est vérifiée.
   mailcp_endpoint:
     name: Endpoint mailCP
     description: Endpoint JSON-RPC de mailCP utilisé pour envoyer les codes de récupération. Vide désactive la récupération par mail.

@@ -26,7 +26,7 @@ configuration:
 
   encrypted_backup_dir:
     name: Encrypted backup folder
-    description: Folder for the encrypted backup of each account, outside the data folder; the clear copy is removed only once this backup verifies.
+    description: Folder for the encrypted backup of each account, outside the data folder (default /share/pensine-encrypted-backups); the clear copy is removed only once this backup verifies.
   mailcp_endpoint:
     name: mailCP endpoint
     description: JSON-RPC endpoint of mailCP used to send recovery codes. Empty disables e-mail recovery.

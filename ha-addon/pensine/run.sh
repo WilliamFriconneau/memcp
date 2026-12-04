@@ -87,7 +87,7 @@ fi
         fi
     fi
     backup_dir=$(bashio::config 'encrypted_backup_dir' || true)
-    if [ -z "${backup_dir:-}" ]; then backup_dir=/data/encrypted-backups; fi
+    if [ -z "${backup_dir:-}" ]; then backup_dir=/share/pensine-encrypted-backups; fi
     mkdir -p "$backup_dir"
     printf 'encrypted_backup_dir = %s\n' "$(jq -n --arg dir "$backup_dir" '$dir')"
     echo 'admin_listen = "0.0.0.0:8099"'
